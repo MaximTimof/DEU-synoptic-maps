@@ -26,7 +26,7 @@ if (!is.null(resp) && status_code(resp) == 200) {
   
   for (fname in bwk_files) {
     # Убираем длинный служебный префикс для удобства и добавляем дату
-    clean_name <- sub("^Z__C_EDZW_LATEST_tka01,", "", fname)
+    clean_name <- sub("^Z__C_EDZW_LATEST_tka01(%2C|,)", "", fname)
     dest <- file.path(file_path, paste0(date_prefix, "_", clean_name))
     
     if (file.exists(dest) && file.size(dest) > 0) next
